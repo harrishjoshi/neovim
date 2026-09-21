@@ -27,11 +27,11 @@ return {
 	require("plugins.lsp.jdtls"),
 	{
 		"stevearc/conform.nvim",
-		event = { "BufWritePre" },
-		cmd = { "ConformInfo" },
+		lazy = false,
 		config = function()
 			require("conform").setup({
 				formatters_by_ft = {
+					go = { "goimports", "gofumpt" },
 					python = {
 						"ruff_fix",
 						"ruff_format",
@@ -40,12 +40,7 @@ return {
 					lua = { "stylua" },
 					java = { "google-java-format" },
 				},
-				format_on_save = function(bufnr)
-					local conform = require("conform")
-					local formatters = conform.list_formatters(bufnr)
-					if #formatters == 0 then
-						return
-					end
+				format_on_save = function()
 					return {
 						timeout_ms = 500,
 						lsp_fallback = true,
@@ -84,8 +79,14 @@ return {
 		config = function()
 			local cmp = require("cmp")
 			local luasnip = require("luasnip")
+			local cmp_types = require("cmp.types")
 
 			cmp.setup({
+				completion = {
+					autocomplete = {
+						cmp_types.cmp.TriggerEvent.TextChanged,
+					},
+				},
 				snippet = {
 					expand = function(args)
 						luasnip.lsp_expand(args.body)

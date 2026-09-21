@@ -24,9 +24,6 @@ return function(capabilities, on_attach)
 				usePlaceholders = true,
 				deepCompletion = true,
 
-				-- Diagnostics scope (file or workspace)
-				diagnosticMode = "workspace",
-
 				-- Semantic tokens (usually on by default, explicit here)
 				semanticTokens = true,
 			},
